@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>T3 Grid Themes — Dual-Mode Pixel Matrix Themes for T3 Code</title>
+    <meta
+      name="description"
+      content="18 handcrafted dual-mode pixel matrix themes for T3 Code, each with dedicated Dark and Light pixel art and 61 calibrated color roles."
+    />
+    <meta name="color-scheme" content="dark light" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Full-bleed living pixel matrix backdrop bound to the active theme -->
+    <div class="living-backdrop" aria-hidden="true">
+      <div class="living-backdrop__art" id="backdrop-art"></div>
+      <div class="living-backdrop__grid" id="backdrop-grid"></div>
+      <div class="living-backdrop__veil"></div>
+    </div>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="wordmark" id="brand-link">T3 Grid Themes</a>
+
+        <nav class="header-nav" aria-label="Primary">
+          <a href="#gallery" class="nav-link" data-i18n="navGallery">Gallery</a>
+          <a href="#install" class="nav-link" data-i18n="navInstall">Install</a>
+          <a
+            href="https://github.com/YL404/t3-grid-themes"
+            class="nav-link"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="segmented" role="group" aria-label="Language">
+            <button
+              type="button"
+              class="segmented__item"
+              data-lang-option="en"
+              aria-pressed="true"
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              class="segmented__item"
+              data-lang-option="zh"
+              aria-pressed="false"
+            >
+              中文
+            </button>
+          </div>
+
+          <div class="segmented" role="group" aria-label="Appearance mode">
+            <button
+              type="button"
+              class="segmented__item"
+              data-mode-option="dark"
+              aria-pressed="true"
+              data-i18n="modeDark"
+            >
+              Dark
+            </button>
+            <button
+              type="button"
+              class="segmented__item"
+              data-mode-option="light"
+              aria-pressed="false"
+              data-i18n="modeLight"
+            >
+              Light
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Screen 1: Monumental headline + wide interactive living T3 stage -->
+      <section class="hero">
+        <div class="container hero-copy">
+          <h1 class="hero-title" data-i18n="heroTitle">Pixel matrices for T3 Code</h1>
+          <p class="hero-lead" data-i18n="heroLead">
+            18 dual-mode themes with custom night and day pixel art. Try any palette live on this
+            page, then download ready-to-import JSON.
+          </p>
+          <div class="hero-action">
+            <a
+              href="./themes/24-inkstone-canghai-grid.json"
+              download="24-inkstone-canghai-grid.json"
+              class="cta-primary"
+              id="hero-download"
+            >
+              Download Inkstone Canghai Grid
+            </a>
+          </div>
+        </div>
+
+        <div class="container stage-wrap">
+          <div class="t3-stage" id="t3-stage" data-view="single">
+            <div class="t3-stage__chrome">
+              <div class="t3-stage__dots" aria-hidden="true">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <div class="t3-stage__title" id="stage-theme-title">Inkstone Canghai Grid</div>
+              <div class="segmented segmented--stage" role="group" aria-label="Preview view">
+                <button
+                  type="button"
+                  class="segmented__item"
+                  data-stage-view="dark"
+                  aria-pressed="true"
+                  data-i18n="stageDark"
+                >
+                  Dark
+                </button>
+                <button
+                  type="button"
+                  class="segmented__item"
+                  data-stage-view="light"
+                  aria-pressed="false"
+                  data-i18n="stageLight"
+                >
+                  Light
+                </button>
+                <button
+                  type="button"
+                  class="segmented__item"
+                  data-stage-view="split"
+                  aria-pressed="false"
+                  data-i18n="stageSplit"
+                >
+                  Split
+                </button>
+              </div>
+            </div>
+
+            <div class="t3-stage__viewport" id="stage-viewport">
+              <!-- Base layer (active mode, or Dark layer in Split mode) -->
+              <div class="t3-window t3-window--base" id="window-base"></div>
+              <!-- Overlay layer (Light layer clipped by slider in Split mode) -->
+              <div class="t3-window t3-window--light" id="window-light" aria-hidden="true"></div>
+
+              <div class="split-handle" id="split-handle" hidden>
+                <div class="split-handle__line"></div>
+                <button
+                  type="button"
+                  class="split-handle__knob"
+                  id="split-knob"
+                  role="slider"
+                  aria-label="Compare Dark and Light modes"
+                  aria-valuemin="12"
+                  aria-valuemax="88"
+                  aria-valuenow="50"
+                >
+                  <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                    <path
+                      d="M7 5L2 10L7 15M13 5L18 10L13 15"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Chromatic Swatch Rail: instant live switching across all 18 themes -->
+          <div class="swatch-rail" aria-label="Quick theme switcher">
+            <div class="swatch-rail__dots" id="swatch-rail" role="listbox" aria-label="Themes"></div>
+            <div class="swatch-rail__meta">
+              <div class="swatch-rail__info">
+                <strong class="swatch-rail__name" id="active-theme-name">Inkstone Canghai Grid</strong>
+                <span class="swatch-rail__desc" id="active-theme-desc">
+                  Celadon sea, curling wave, cinnabar seal
+                </span>
+              </div>
+              <div class="swatch-rail__actions">
+                <button
+                  type="button"
+                  class="text-action"
+                  id="copy-active-json"
+                  data-i18n="copyJson"
+                >
+                  Copy JSON
+                </button>
+                <button
+                  type="button"
+                  class="text-action"
+                  id="copy-active-link"
+                  data-i18n="copyLink"
+                >
+                  Share link
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screen 2: Wide 2-column edge-clean 16:9 pixel art plates -->
+      <section class="gallery-section" id="gallery">
+        <div class="container">
+          <div class="section-bar">
+            <h2 class="section-heading" data-i18n="galleryHeading">All 18 themes</h2>
+            <div class="family-tabs" id="family-tabs" role="tablist" aria-label="Color family">
+              <button
+                type="button"
+                class="family-tab"
+                role="tab"
+                data-family="all"
+                aria-selected="true"
+                data-i18n="familyAll"
+              >
+                All
+              </button>
+              <button
+                type="button"
+                class="family-tab"
+                role="tab"
+                data-family="violet"
+                aria-selected="false"
+                data-i18n="familyViolet"
+              >
+                Violet
+              </button>
+              <button
+                type="button"
+                class="family-tab"
+                role="tab"
+                data-family="blue"
+                aria-selected="false"
+                data-i18n="familyBlue"
+              >
+                Blue
+              </button>
+              <button
+                type="button"
+                class="family-tab"
+                role="tab"
+                data-family="cyan"
+                aria-selected="false"
+                data-i18n="familyCyan"
+              >
+                Cyan
+              </button>
+              <button
+                type="button"
+                class="family-tab"
+                role="tab"
+                data-family="green"
+                aria-selected="false"
+                data-i18n="familyGreen"
+              >
+                Green
+              </button>
+              <button
+                type="button"
+                class="family-tab"
+                role="tab"
+                data-family="warm"
+                aria-selected="false"
+                data-i18n="familyWarm"
+              >
+                Warm
+              </button>
+            </div>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid"></div>
+        </div>
+      </section>
+
+      <!-- Screen 3: Asymmetric installation band -->
+      <section class="install-section" id="install">
+        <div class="container install-layout">
+          <div class="install-guide">
+            <h2 class="section-heading" data-i18n="installHeading">Install in T3 Code</h2>
+            <p class="body-copy" data-i18n="installIntro">
+              Every JSON file works both as an imported client theme and as a live-reloaded local
+              environment theme.
+            </p>
+            <ol class="install-steps">
+              <li>
+                <strong data-i18n="stepImportTitle">Import a single theme</strong>
+                <span data-i18n="stepImportBody">
+                  Download any JSON file, open Settings → Appearance → Create theme → Import, and
+                  pick the file.
+                </span>
+              </li>
+              <li>
+                <strong data-i18n="stepEnvTitle">Install to your environment folder</strong>
+                <span data-i18n="stepEnvBody">
+                  Save one or all files into ~/.t3/userdata/themes/ to load them automatically on
+                  desktop and local web.
+                </span>
+              </li>
+            </ol>
+          </div>
+
+          <div class="install-terminal">
+            <div class="terminal-bar">
+              <div class="segmented" role="group" aria-label="Install scope">
+                <button
+                  type="button"
+                  class="segmented__item"
+                  data-cli-scope="all"
+                  aria-pressed="true"
+                  data-i18n="cliAll"
+                >
+                  All 18 themes
+                </button>
+                <button
+                  type="button"
+                  class="segmented__item"
+                  data-cli-scope="current"
+                  aria-pressed="false"
+                  id="cli-scope-current"
+                >
+                  Current theme
+                </button>
+              </div>
+              <button type="button" class="text-action" id="copy-cli" data-i18n="copyCommand">
+                Copy command
+              </button>
+            </div>
+
+            <pre class="terminal-code"><code id="cli-command"></code></pre>
+
+            <div class="install-bundle">
+              <a
+                href="./themes/t3-grid-themes-all.zip"
+                download="t3-grid-themes-all.zip"
+                class="cta-primary"
+                id="bundle-download"
+              >
+                Download all 18 themes (.zip)
+              </a>
+              <span class="bundle-meta" id="bundle-meta">764 KB · 18 JSON files</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span class="footer-brand">T3 Grid Themes</span>
+        <div class="footer-links">
+          <a href="https://t3.codes" target="_blank" rel="noopener noreferrer">T3 Code</a>
+          <a
+            href="https://github.com/YL404/t3-grid-themes"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
