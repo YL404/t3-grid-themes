@@ -537,12 +537,12 @@ html[lang="zh-CN"] .hero-title {
   display: flex;
   flex-direction: column;
   gap: 0.875rem;
-  max-width: 620px;
+  width: 100%;
 }
 
 .t3-win-user {
   align-self: flex-end;
-  max-width: 82%;
+  max-width: min(82%, 520px);
   padding: 0.625rem 0.875rem;
   border-radius: 10px;
   background-color: color-mix(in srgb, var(--w-message-surface) 92%, transparent);
@@ -556,6 +556,7 @@ html[lang="zh-CN"] .hero-title {
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
+  max-width: min(100%, 620px);
   color: var(--w-text);
   font-size: var(--text-small);
   line-height: 1.55;
