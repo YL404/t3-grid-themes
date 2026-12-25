@@ -2,7 +2,7 @@
 <html lang="en" class="dark">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>T3 Grid Themes — Dual-Mode Pixel Matrix Themes for T3 Code</title>
     <meta
       name="description"
@@ -15,9 +15,12 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="./assets/art/24-inkstone-canghai-grid-dark.webp" />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <a href="#top" class="skip-link" data-i18n="skipToContent">Skip to content</a>
+
     <!-- Full-bleed living pixel matrix backdrop bound to the active theme -->
     <div class="living-backdrop" aria-hidden="true">
       <div class="living-backdrop__art" id="backdrop-art"></div>
@@ -34,7 +37,7 @@
           <a href="#install" class="nav-link" data-i18n="navInstall">Install</a>
           <a
             href="https://github.com/YL404/t3-grid-themes"
-            class="nav-link"
+            class="nav-link nav-link--ext"
             target="_blank"
             rel="noopener noreferrer"
           >
@@ -43,24 +46,14 @@
         </nav>
 
         <div class="header-controls">
-          <div class="segmented" role="group" aria-label="Language">
-            <button
-              type="button"
-              class="segmented__item"
-              data-lang-option="en"
-              aria-pressed="true"
-            >
-              EN
-            </button>
-            <button
-              type="button"
-              class="segmented__item"
-              data-lang-option="zh"
-              aria-pressed="false"
-            >
-              中文
-            </button>
-          </div>
+          <button
+            type="button"
+            class="lang-toggle"
+            id="lang-toggle"
+            aria-label="Switch language"
+          >
+            中文
+          </button>
 
           <div class="segmented" role="group" aria-label="Appearance mode">
             <button
@@ -86,29 +79,26 @@
       </div>
     </header>
 
-    <main id="top">
-      <!-- Screen 1: Monumental headline + wide interactive living T3 stage -->
-      <section class="hero">
+    <main id="top" tabindex="-1">
+      <div class="container load-error" id="load-error" role="alert" hidden>
+        <p class="load-error__text" id="load-error-text"></p>
+        <button type="button" class="text-action" id="load-retry" data-i18n="retryLoad">
+          Try again
+        </button>
+      </div>
+
+      <!-- Screen 1: Concise monumental headline + wide interactive living T3 stage + Stage Dock -->
+      <section class="hero" id="hero">
         <div class="container hero-copy">
           <h1 class="hero-title" data-i18n="heroTitle">Pixel matrices for T3 Code</h1>
           <p class="hero-lead" data-i18n="heroLead">
-            18 dual-mode themes with custom night and day pixel art. Try any palette live on this
-            page, then download ready-to-import JSON.
+            18 dual-mode themes with custom night and day pixel art. Preview every palette live on
+            this page, then download ready-to-import JSON.
           </p>
-          <div class="hero-action">
-            <a
-              href="./themes/24-inkstone-canghai-grid.json"
-              download="24-inkstone-canghai-grid.json"
-              class="cta-primary"
-              id="hero-download"
-            >
-              Download Inkstone Canghai Grid
-            </a>
-          </div>
         </div>
 
-        <div class="container stage-wrap">
-          <div class="t3-stage" id="t3-stage" data-view="single">
+        <div class="container stage-wrap" id="stage-wrap">
+          <div class="t3-stage" id="t3-stage" data-view="workspace">
             <div class="t3-stage__chrome">
               <div class="t3-stage__dots" aria-hidden="true">
                 <span></span>
@@ -116,24 +106,15 @@
                 <span></span>
               </div>
               <div class="t3-stage__title" id="stage-theme-title">Inkstone Canghai Grid</div>
-              <div class="segmented segmented--stage" role="group" aria-label="Preview view">
+              <div class="segmented segmented--stage" role="group" aria-label="Stage view">
                 <button
                   type="button"
                   class="segmented__item"
-                  data-stage-view="dark"
+                  data-stage-view="workspace"
                   aria-pressed="true"
-                  data-i18n="stageDark"
+                  data-i18n="stageWorkspace"
                 >
-                  Dark
-                </button>
-                <button
-                  type="button"
-                  class="segmented__item"
-                  data-stage-view="light"
-                  aria-pressed="false"
-                  data-i18n="stageLight"
-                >
-                  Light
+                  Workspace
                 </button>
                 <button
                   type="button"
@@ -144,6 +125,15 @@
                 >
                   Split
                 </button>
+                <button
+                  type="button"
+                  class="segmented__item"
+                  data-stage-view="art"
+                  aria-pressed="false"
+                  data-i18n="stageArt"
+                >
+                  Art
+                </button>
               </div>
             </div>
 
@@ -152,6 +142,19 @@
               <div class="t3-window t3-window--base" id="window-base"></div>
               <!-- Overlay layer (Light layer clipped by slider in Split mode) -->
               <div class="t3-window t3-window--light" id="window-light" aria-hidden="true"></div>
+
+              <!-- Split corner labels -->
+              <span class="split-tag split-tag--dark" id="split-tag-dark" hidden data-i18n="modeDark">
+                Dark
+              </span>
+              <span
+                class="split-tag split-tag--light"
+                id="split-tag-light"
+                hidden
+                data-i18n="modeLight"
+              >
+                Light
+              </span>
 
               <div class="split-handle" id="split-handle" hidden>
                 <div class="split-handle__line"></div>
@@ -180,17 +183,64 @@
             </div>
           </div>
 
-          <!-- Chromatic Swatch Rail: instant live switching across all 18 themes -->
-          <div class="swatch-rail" aria-label="Quick theme switcher">
-            <div class="swatch-rail__dots" id="swatch-rail" role="listbox" aria-label="Themes"></div>
-            <div class="swatch-rail__meta">
-              <div class="swatch-rail__info">
-                <strong class="swatch-rail__name" id="active-theme-name">Inkstone Canghai Grid</strong>
-                <span class="swatch-rail__desc" id="active-theme-desc">
+          <!-- Unified Stage Dock: chromatic spectrum rail + active meta + primary download CTA -->
+          <div class="stage-dock" aria-label="Theme switcher and actions">
+            <div class="stage-dock__rail">
+              <button
+                type="button"
+                class="rail-step"
+                id="prev-theme"
+                aria-label="Previous theme"
+              >
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <path
+                    d="M10 3.5L5.5 8L10 12.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+
+              <div
+                class="swatch-rail__dots"
+                id="swatch-rail"
+                role="listbox"
+                aria-label="All 18 themes"
+              ></div>
+
+              <button
+                type="button"
+                class="rail-step"
+                id="next-theme"
+                aria-label="Next theme"
+              >
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <path
+                    d="M6 3.5L10.5 8L6 12.5"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <div class="stage-dock__bar">
+              <div class="stage-dock__info">
+                <strong class="stage-dock__name" id="active-theme-name">
+                  Inkstone Canghai Grid
+                </strong>
+                <span class="stage-dock__desc" id="active-theme-desc">
                   Celadon sea, curling wave, cinnabar seal
                 </span>
               </div>
-              <div class="swatch-rail__actions">
+
+              <div class="stage-dock__actions">
                 <button
                   type="button"
                   class="text-action"
@@ -207,8 +257,20 @@
                 >
                   Share link
                 </button>
+                <a
+                  href="./themes/24-inkstone-canghai-grid.json"
+                  download="24-inkstone-canghai-grid.json"
+                  class="cta-primary"
+                  id="hero-download"
+                >
+                  Download Inkstone Canghai Grid
+                </a>
               </div>
             </div>
+
+            <p class="stage-dock__hint" id="keyboard-hint" data-i18n="keyboardHint">
+              Keys: Left/Right switch themes, M toggles Dark/Light, S toggles Split, A peeks art
+            </p>
           </div>
         </div>
       </section>
@@ -217,7 +279,9 @@
       <section class="gallery-section" id="gallery">
         <div class="container">
           <div class="section-bar">
-            <h2 class="section-heading" data-i18n="galleryHeading">All 18 themes</h2>
+            <h2 class="section-heading" id="gallery-heading" data-i18n="galleryHeading">
+              All 18 themes
+            </h2>
             <div class="family-tabs" id="family-tabs" role="tablist" aria-label="Color family">
               <button
                 type="button"
@@ -225,6 +289,8 @@
                 role="tab"
                 data-family="all"
                 aria-selected="true"
+                aria-controls="gallery-grid"
+                tabindex="0"
                 data-i18n="familyAll"
               >
                 All
@@ -235,6 +301,8 @@
                 role="tab"
                 data-family="violet"
                 aria-selected="false"
+                aria-controls="gallery-grid"
+                tabindex="-1"
                 data-i18n="familyViolet"
               >
                 Violet
@@ -245,6 +313,8 @@
                 role="tab"
                 data-family="blue"
                 aria-selected="false"
+                aria-controls="gallery-grid"
+                tabindex="-1"
                 data-i18n="familyBlue"
               >
                 Blue
@@ -255,6 +325,8 @@
                 role="tab"
                 data-family="cyan"
                 aria-selected="false"
+                aria-controls="gallery-grid"
+                tabindex="-1"
                 data-i18n="familyCyan"
               >
                 Cyan
@@ -265,6 +337,8 @@
                 role="tab"
                 data-family="green"
                 aria-selected="false"
+                aria-controls="gallery-grid"
+                tabindex="-1"
                 data-i18n="familyGreen"
               >
                 Green
@@ -275,6 +349,8 @@
                 role="tab"
                 data-family="warm"
                 aria-selected="false"
+                aria-controls="gallery-grid"
+                tabindex="-1"
                 data-i18n="familyWarm"
               >
                 Warm
@@ -282,7 +358,7 @@
             </div>
           </div>
 
-          <div class="gallery-grid" id="gallery-grid"></div>
+          <div class="gallery-grid" id="gallery-grid" role="tabpanel" aria-labelledby="gallery-heading"></div>
         </div>
       </section>
 
@@ -298,16 +374,16 @@
             <ol class="install-steps">
               <li>
                 <strong data-i18n="stepImportTitle">Import a single theme</strong>
-                <span data-i18n="stepImportBody">
-                  Download any JSON file, open Settings → Appearance → Create theme → Import, and
-                  pick the file.
+                <span id="step-import-body">
+                  Download any JSON file, open Settings / Appearance / Create theme / Import, and
+                  choose the file.
                 </span>
               </li>
               <li>
                 <strong data-i18n="stepEnvTitle">Install to your environment folder</strong>
-                <span data-i18n="stepEnvBody">
-                  Save one or all files into ~/.t3/userdata/themes/ to load them automatically on
-                  desktop and local web.
+                <span id="step-env-body">
+                  Save one or all files into <code>~/.t3/userdata/themes/</code> to load them
+                  automatically on desktop and local web.
                 </span>
               </li>
             </ol>
@@ -332,7 +408,7 @@
                   aria-pressed="false"
                   id="cli-scope-current"
                 >
-                  Current theme
+                  Only Inkstone Canghai Grid
                 </button>
               </div>
               <button type="button" class="text-action" id="copy-cli" data-i18n="copyCommand">
@@ -351,7 +427,7 @@
               >
                 Download all 18 themes (.zip)
               </a>
-              <span class="bundle-meta" id="bundle-meta">764 KB · 18 JSON files</span>
+              <span class="bundle-meta" id="bundle-meta">18 JSON files, 764 KB</span>
             </div>
           </div>
         </div>
@@ -373,6 +449,48 @@
         </div>
       </div>
     </footer>
+
+    <!-- Floating active theme bar (shown only when scrolled past Stage) -->
+    <div class="floating-bar" id="floating-bar" hidden aria-label="Active theme controls">
+      <div class="floating-bar__inner">
+        <button
+          type="button"
+          class="floating-bar__identity"
+          id="floating-to-stage"
+          aria-label="Scroll to stage preview"
+        >
+          <span class="floating-bar__dot" id="floating-dot" aria-hidden="true"></span>
+          <span class="floating-bar__name" id="floating-name">Inkstone Canghai Grid</span>
+        </button>
+
+        <div class="floating-bar__actions">
+          <button
+            type="button"
+            class="floating-bar__btn"
+            id="floating-mode"
+          >
+            Light
+          </button>
+          <button
+            type="button"
+            class="floating-bar__btn"
+            id="floating-split"
+            data-i18n="stageSplit"
+          >
+            Split
+          </button>
+          <a
+            href="./themes/24-inkstone-canghai-grid.json"
+            download="24-inkstone-canghai-grid.json"
+            class="floating-bar__cta"
+            id="floating-download"
+            data-i18n="downloadShort"
+          >
+            Download
+          </a>
+        </div>
+      </div>
+    </div>
 
     <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
